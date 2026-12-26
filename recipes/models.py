@@ -92,3 +92,21 @@ class RecipeIngredient(models.Model):
 
     def __str__(self):
         return f"{self.recipe.title}: {self.ingredient.name}"
+
+
+# Модель изображения рецепта
+class RecipeImage(models.Model):
+    recipe = models.ForeignKey(Recipe, on_delete=models.CASCADE, related_name="images")
+
+    original_image = models.ImageField(upload_to="recipes/originals/")
+    image = models.ImageField(upload_to="recipes/images/")
+    thumbnail = models.ImageField(
+        upload_to="recipes/thumbs/",
+        blank=True,
+        null=True,
+    )
+
+    is_default = models.BooleanField(default=False)
+
+    def __str__(self):
+        return f"{self.recipe.title} — фото #{self.id}"
