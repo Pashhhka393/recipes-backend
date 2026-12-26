@@ -1,4 +1,5 @@
 from django.db import models
+from django.contrib.auth.models import User
 
 
 # Модель категории
@@ -110,3 +111,38 @@ class RecipeImage(models.Model):
 
     def __str__(self):
         return f"{self.recipe.title} — фото #{self.id}"
+
+
+# Модель заказа
+class Purchase(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    recipe = models.ForeignKey(Recipe, on_delete=models.CASCADE)
+    total_amount = models.DecimalField(max_digits=10, decimal_places=2)
+    status = models.CharField(
+        max_length=20,
+        choices=[
+            ("paid", "оплачено"),
+            ("failed", "не оплачено"),
+            ("error", "ошибка оплаты"),
+            ("expired", "истекло время на оплату"),
+        ],
+    )
+
+    expires_at = models.DateTimeField(
+        null=True, blank=True
+    )  # Время, до которого надо оплатить заказ
+    paid_at = models.DateTimeField(null=True, blank=True)  # Когда оплатили
+    created_at = models.DateTimeField(auto_now_add=True)  # Дата создания
+    payment_link = models.URLField(max_length=500, blank=True)  # Ссылка на оплату
+
+
+# Модель избранного
+class Favorite(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    recipe = models.ForeignKey(
+        Recipe, on_delete=models.CASCADE, related_name="favorites"
+    )
+    favorited_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together = ("user", "recipe")
