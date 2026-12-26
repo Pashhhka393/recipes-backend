@@ -121,8 +121,8 @@ class Purchase(models.Model):
     status = models.CharField(
         max_length=20,
         choices=[
+            ("pending", "не оплачено"),
             ("paid", "оплачено"),
-            ("failed", "не оплачено"),
             ("error", "ошибка оплаты"),
             ("expired", "истекло время на оплату"),
         ],
