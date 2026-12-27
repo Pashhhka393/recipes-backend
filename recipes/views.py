@@ -1,3 +1,85 @@
-from django.shortcuts import render
+from django.contrib.auth import authenticate, login, logout
+from django.shortcuts import render, redirect
+from .models import Category
+from .forms import CategoryForm
 
-# Create your views here.
+
+# Проверка на то, что пользователь вошел в систему и он админ
+def is_admin(user):
+    return user.is_authenticated and (user.is_staff or user.is_superuser)
+
+
+# Авторизация
+def admin_login(request):
+    if is_admin(request.user):
+        return redirect("admin_panel:recipe_list")
+
+    error = ""
+    errors = {}
+    email = ""
+
+    # Из request (все, что пришло от браузера) можно достать разные вещи. Здесь метод POST, установить данные
+    if request.method == "POST":
+        email = request.POST.get("email", "").strip()
+        password = request.POST.get("password", "")
+
+        if not email:
+            errors["email"] = "Введите email"
+        if not password:
+            errors["password"] = "Введите пароль"
+
+        if not errors:
+            user = authenticate(
+                request, username=email, password=password
+            )  # проверка юзера
+
+            if user is not None and (user.is_staff or user.is_superuser):
+                login(request, user)
+                return redirect("admin_panel:recipe_list")
+            error = "Неправильный логин или пароль"
+
+    # Рендер шаблона авторизации
+    return render(
+        request, "admin/login.html", {"email": email, "error": error, "errors": errors}
+    )
+
+
+# Выход
+def admin_logout(request):
+    logout(request)
+    return redirect("admin_panel:login")
+
+
+# Получение рецептов
+def admin_recipe_list(request):
+    if not is_admin(request.user):
+        return redirect("admin_panel:login")
+    # Рендер шаблона списка рецептов
+    return render(request, "admin/recipe_list.html")
+
+
+# Список категорий
+def admin_category_list(request):
+    if not is_admin(request.user):
+        return redirect("admin_panel:login")
+
+    categories = Category.objects.all()
+    # Рендер шаблона списка ингредиентов
+    return render(request, "admin/category_list.html", {"categories": categories})
+
+
+# Создание категории
+def admin_category_create(request):
+    if not is_admin(request.user):
+        return redirect("admin_panel:login")
+
+    if request.method == "POST":
+        form = CategoryForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect("admin_panel:category_list")
+    else:
+        form = CategoryForm()
+
+    return render(request, "admin/category_form.html", {"form": form})

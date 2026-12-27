@@ -1,0 +1,26 @@
+{% extends "admin/base.html" %} {% block title %}Добавить категорию —
+админ-панель{% endblock %} {% block content %}
+<h1 class="page-title">Добавить категорию</h1>
+
+<form method="post" class="form-card" novalidate>
+  {% csrf_token %}
+
+  <div class="form-group">
+    <label class="form-label" for="{{ form.name.id_for_label }}">
+      {{ form.name.label }}
+    </label>
+    {{ form.name }} 
+    {% if form.name.errors %} 
+    {% for error in form.name.errors%}
+    <div class="form-error">{{ error }}</div>
+    {% endfor %} {% endif %}
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" class="btn-primary">Сохранить</button>
+    <a href="{% url 'admin_panel:category_list' %}" class="btn-secondary"
+      >Назад</a
+    >
+  </div>
+</form>
+{% endblock %}
