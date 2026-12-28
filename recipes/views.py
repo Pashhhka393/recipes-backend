@@ -91,7 +91,7 @@ def admin_category_edit(request, pk):
         return redirect("admin_panel:login")
 
     category = get_object_or_404(
-        Category, pk=pk  # pk - это id
+        Category, pk=pk  # pk(primary key) - это id
     )  # Функция возвращает либо 404, либо категорию
 
     if request.method == "POST":
@@ -108,3 +108,17 @@ def admin_category_edit(request, pk):
     return render(
         request, "admin/category_form.html", {"form": form, "category": category}
     )
+
+
+# Вьюха удаления категории
+def admin_category_delete(request, pk):
+    if not is_admin(request.user):
+        return redirect("admin_panel:login")
+
+    category = get_object_or_404(Category, pk=pk)
+
+    if request.method == "POST":
+        category.delete()
+        return redirect("admin_panel:category_list")
+
+    return redirect("admin_panel:category_list")

@@ -23,6 +23,15 @@
           class="btn btn-sm btn-primary"
           >Редактировать</a
         >
+        <form
+          method="post"
+          action="{% url 'admin_panel:category_delete' category.id %}"
+          class="d-inline"
+          onsubmit="return confirm('Удалить категорию?');"
+        >
+          {% csrf_token %}
+          <button type="submit" class="btn btn-sm btn-danger">Удалить</button>
+        </form>
       </td>
     </tr>
     {% empty %}
