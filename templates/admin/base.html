@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{%block title%} {%endblock%}</title>
+    {%load static%}
+    <link rel="stylesheet" href="{%static "css/admin.css"%}">
+  </head>
+  <body>
+    <div class="main-wrapper">
+      <aside class="main-sidebar">
+        <ul>
+          <li>
+            <a href="{% url 'admin_panel:recipes' %}">Рецепты</a>
+          </li>
+          <li>
+            <a href="{% url 'admin_panel:recipes' %}">Категории</a>
+          </li>
+          <li><a href="{% url 'admin_panel:recipes' %}">Ингредиенты</a></li>
+          <li><a href="{% url 'admin_panel:recipes' %}">Заказы</a></li>
+          <li><a href="{% url 'admin_panel:recipes' %}">Шаги</a></li>
+        </ul>
+        <p>Ваш логин: {{request.user.email}}</p>
+
+        <form action="{% url 'admin_panel:logout' %}" method="post">
+          {% csrf_token %}
+          <button type="submit">Выйти</button>
+        </form>
+      </aside>
+      <main>{%block content%} {% endblock %}</main>
+    </div>
+  </body>
+</html>

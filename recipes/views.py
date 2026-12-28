@@ -45,7 +45,7 @@ def admin_login(request):
         "admin/login.html",
         {"email": email, "error": error, "errors": errors},
     )
-    
+
 
 # Вьюха выхода
 def admin_logout(request):

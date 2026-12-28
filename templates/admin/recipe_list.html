@@ -1,0 +1,12 @@
+{%extends "admin/base.html"%} {%block title%}Список рецептов{% endblock %}
+{%block content%} {%for recipe in recipes%}
+
+<div>id: {{ recipe.id }}</div>
+<div>рецепт: {{ recipe.title }}</div>
+{%empty%}
+<div>Рецептов пока нет</div>
+{%endfor%} {% endblock %}
+
+<!--Наследуемся extends "путь к шаблону"-->
+<!--Заполняем title block title  endblock -->
+<!--Дырка для контента block content  endblock -->

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Авторизация</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static "css/admin.css" %}" />
+  </head>
+  <body>
+    <section class="form-container">
+      <h2>Авторизация</h2>
+      <!--Обязательно у формы атрибут method="post"-->
+      <form class="form-login" action="" method="post">
+        {% csrf_token %}
+        <div class="form-field">
+          <!--Обязательно у инпутов атрибуты name для отправки данных и value-->
+          <input
+            name="email"
+            value="{{email}}"
+            type="email"
+            placeholder="Введите почту"
+          />
+          <!--Проверка идет через словарь errors по ключу-->
+          {% if errors.email %}
+          <div class="error">{{ errors.email }}</div>
+          {% endif %}
+        </div>
+
+        <div class="form-field">
+          <input
+            name="password"
+            type="password"
+            placeholder="Введите пароль"
+          />
+          {% if errors.password %}
+          <div class="error">{{errors.password}}</div>
+          {%endif%}
+        </div>
+
+        <!--Обязательно ошибка при некорректных данных "-->
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <button type="submit">Войти</button>
+      </form>
+    </section>
+  </body>
+</html>
