@@ -15,9 +15,9 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 
-from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
 
+# Для кастомной админки убираем из маршрута конфига дефолт админку. Затем импортируем функцию include и по маршруту admin/ у нас рботают маршруты нашего приложения
 urlpatterns = [
-    path("admin/", admin.site.urls),
-]
+    path("admin/", include("recipes.urls"))
+]  # Импортировать recipes не надо, пишем в кавычках, Django все сделает сам.
