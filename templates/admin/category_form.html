@@ -1,0 +1,15 @@
+{%extends "admin/base.html"%} {%block title%}Создание категории{%endblock%}
+{%block content%}
+<form class="category-create" action="" method="post" novalidate>
+  {% csrf_token %}
+  <h1 class="create-category-title">Создание категории</h1>
+  <div>{{form.name.label}}</div>
+  <div>{{form.name}}</div>
+
+  {%if form.name.errors%} {%for error in form.name.errors%}
+  <div class="error">{{error}}</div>
+  {%endfor%}{%endif%}
+
+  <button class="create-category-btn" type="submit">Создать форму</button>
+</form>
+{%endblock%}

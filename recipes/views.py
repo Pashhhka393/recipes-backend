@@ -2,6 +2,7 @@ from django.contrib.auth import authenticate, login, logout
 from django.shortcuts import render, redirect
 
 from .models import Recipe, Category
+from .forms import CategoryForm
 
 
 # Вспомогательная функция. Она будет вызываться внутри других вьюх
@@ -72,3 +73,21 @@ def category_list(request):
 
     categories = Category.objects.all()
     return render(request, "admin/category_list.html", {"categories": categories})
+
+
+def category_create(request):
+    if not is_admin(request.user):
+        return redirect("admin_panel:login")
+
+    if request.method == "POST":
+        form = CategoryForm(
+            request.POST
+        )  # Создаем экземпляр класса с привязанными данными
+
+        if form.is_valid():  # is_valid() проверяет ошибки из Meta
+            form.save()
+            return redirect("admin_panel:category")
+    else:
+        form = CategoryForm()  # Создаем пустую форму
+
+    return render(request, "admin/category_form.html", {"form": form})

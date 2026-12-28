@@ -10,4 +10,6 @@ urlpatterns = [
     ),  # name - это имя маршрута, по которому можно будет обращаться вьюхе
     path("recipes/", views.recipes_list, name="recipes"),
     path("categories/", views.category_list, name="category"),
+    path("categories/add/", views.category_create, name="category_create"),
 ]
+
