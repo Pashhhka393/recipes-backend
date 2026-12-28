@@ -1,5 +1,5 @@
 from django.contrib.auth import authenticate, login, logout
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from .models import Category
 from .forms import CategoryForm
 
@@ -83,3 +83,28 @@ def admin_category_create(request):
         form = CategoryForm()
 
     return render(request, "admin/category_form.html", {"form": form})
+
+
+# Вьюха редактирования категории
+def admin_category_edit(request, pk):
+    if not is_admin(request.user):
+        return redirect("admin_panel:login")
+
+    category = get_object_or_404(
+        Category, pk=pk  # pk - это id
+    )  # Функция возвращает либо 404, либо категорию
+
+    if request.method == "POST":
+        form = CategoryForm(
+            request.POST, instance=category
+        )  # instance важно поставить, нужно обновить форму при сохранении
+
+        if form.is_valid():
+            form.save()
+            return redirect("admin_panel:category_list")
+    else:
+        form = CategoryForm(instance=category)  # Благодаря instance поле уже заполнено
+
+    return render(
+        request, "admin/category_form.html", {"form": form, "category": category}
+    )
