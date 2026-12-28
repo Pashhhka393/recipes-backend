@@ -9,4 +9,5 @@ urlpatterns = [
         "logout/", views.admin_logout, name="logout"
     ),  # name - это имя маршрута, по которому можно будет обращаться вьюхе
     path("recipes/", views.recipes_list, name="recipes"),
+    path("categories/", views.category_list, name="category"),
 ]

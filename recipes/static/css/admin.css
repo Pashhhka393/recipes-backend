@@ -90,3 +90,20 @@ a {
 .main-sidebar button:hover {
   transform: translateY(-10px);
 }
+
+.empty-recipes {
+  padding: 20px;
+}
+
+/*--------------------------------------*/
+
+.category-title,
+.recipe-title {
+  margin: 10px;
+}
+
+.categories-wrapper {
+  padding: 20px;
+  display: flex;
+  gap: 10px;
+}

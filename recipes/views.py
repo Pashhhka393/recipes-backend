@@ -1,7 +1,7 @@
 from django.contrib.auth import authenticate, login, logout
 from django.shortcuts import render, redirect
 
-from .models import Recipe
+from .models import Recipe, Category
 
 
 # Вспомогательная функция. Она будет вызываться внутри других вьюх
@@ -63,3 +63,12 @@ def recipes_list(request):
     return render(
         request, "admin/recipe_list.html", {"recipes": recipes}
     )  # Отрисовать шаблон и положить в контекст список объектов recipes
+
+
+# Вьюха для получения списка категорий
+def category_list(request):
+    if not is_admin(request.user):
+        return redirect("admin_panel:login")
+
+    categories = Category.objects.all()
+    return render(request, "admin/category_list.html", {"categories": categories})

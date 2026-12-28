@@ -1,0 +1,12 @@
+{%extends "admin/base.html"%} {%block title%}Список категорий{%endblock%}
+{%block content%}
+<h2 class="category-title">Список категорий</h2>
+{%for category in categories%}
+<div class="categories-wrapper">
+  <div>{{category.id}}.</div>
+  <div>{{category.name}}</div>
+</div>
+{%empty%}
+<p>Категорий пока нет</p>
+{%endfor%} {%endblock%}
+ 

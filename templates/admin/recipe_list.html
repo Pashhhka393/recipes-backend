@@ -1,10 +1,11 @@
 {%extends "admin/base.html"%} {%block title%}Список рецептов{% endblock %}
-{%block content%} {%for recipe in recipes%}
-
+{%block content%}
+<h2 class="recipe-title">Список рецептов</h2>
+{%for recipe in recipes%}
 <div>id: {{ recipe.id }}</div>
 <div>рецепт: {{ recipe.title }}</div>
 {%empty%}
-<div>Рецептов пока нет</div>
+<p class="empty-recipes">Рецептов пока нет</p>
 {%endfor%} {% endblock %}
 
 <!--Наследуемся extends "путь к шаблону"-->
