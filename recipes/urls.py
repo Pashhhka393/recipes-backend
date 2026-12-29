@@ -15,4 +15,16 @@ urlpatterns = [
         views.admin_category_delete,
         name="category_delete",
     ),
+    path("ingredients/", views.admin_ingredient_list, name="ingredient_list"),
+    path("ingredients/add/", views.admin_ingredient_create, name="ingredient_create"),
+    path(
+        "ingredients/<int:pk>/edit/",
+        views.admin_ingredient_edit,
+        name="ingredient_edit",
+    ),
+    path(
+        "ingredients/<int:pk>/delete/",
+        views.admin_ingredient_delete,
+        name="ingredient_delete",
+    ),
 ]

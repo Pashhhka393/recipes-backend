@@ -1,8 +1,8 @@
 from django.contrib.auth import authenticate, login, logout
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
-from .models import Category
-from .forms import CategoryForm
+from .models import Category, Ingredient
+from .forms import CategoryForm, IngredientForm
 
 
 # Проверка на то, что пользователь вошел в систему и он админ
@@ -128,3 +128,64 @@ def admin_category_delete(request, pk):
         return redirect("admin_panel:category_list")
 
     return redirect("admin_panel:category_list")
+
+
+# Вьюха получения списка ингредиентов
+def admin_ingredient_list(request):
+    if not is_admin(request.user):
+        return redirect("admin_panel:login")
+
+    ingredients = Ingredient.objects.all()
+    return render(request, "admin/ingredient_list.html", {"ingredients": ingredients})
+
+
+# Вьюха создания ингредиента
+def admin_ingredient_create(request):
+    if not is_admin(request.user):
+        return redirect("admin_panel:login")
+
+    if request.method == "POST":
+        form = IngredientForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect("admin_panel:ingredient_list")
+    else:
+        form = IngredientForm()
+
+    return render(request, "admin/ingredient_form.html", {"form": form})
+
+
+# Вьюха редактирования ингредиента
+def admin_ingredient_edit(request, pk):
+    if not is_admin(request.user):
+        return redirect("admin_panel:login")
+
+    ingredient = get_object_or_404(Ingredient, pk=pk)
+
+    if request.method == "POST":
+        form = IngredientForm(request.POST, instance=ingredient)
+
+        if form.is_valid():
+            form.save()
+            return redirect("admin_panel:ingredient_list")
+    else:
+        form = IngredientForm(instance=ingredient)
+
+    return render(
+        request, "admin/ingredient_form.html", {"form": form, "ingredient": ingredient}
+    )
+
+
+# Вьюха удаления ингредиента
+def admin_ingredient_delete(request, pk):
+    if not is_admin(request.user):
+        return redirect("admin_panel:login")
+
+    ingredient = get_object_or_404(Ingredient, pk=pk)
+
+    if request.method == "POST":
+        ingredient.delete()
+        return redirect("admin_panel:ingredient_list")
+
+    return redirect("admin_panel:ingredient_list")
