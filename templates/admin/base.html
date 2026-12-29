@@ -54,7 +54,15 @@
           </button>
         </form>
       </aside>
-      <main class="flex-grow-1 p-4">{% block content %}{% endblock %}</main>
+      <main class="flex-grow-1 p-4">
+        {%if messages%}{%for message in messages%}
+        <div
+          class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-{{ message.tags }}{% endif %}"
+        >
+          {{ message }}
+        </div>
+        {% endfor %} {% endif %} {% block content %}{% endblock%}
+      </main>
     </div>
   </body>
 </html>

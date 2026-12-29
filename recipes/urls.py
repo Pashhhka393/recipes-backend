@@ -11,7 +11,7 @@ urlpatterns = [
     path("categories/add/", views.admin_category_create, name="category_create"),
     path("categories/<int:pk>/edit/", views.admin_category_edit, name="category_edit"),
     path(
-        "categories/<int:pk>/delete",
+        "categories/<int:pk>/delete/",
         views.admin_category_delete,
         name="category_delete",
     ),

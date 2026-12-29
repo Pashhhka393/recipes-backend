@@ -1,5 +1,6 @@
 from django.contrib.auth import authenticate, login, logout
 from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib import messages
 from .models import Category
 from .forms import CategoryForm
 
@@ -118,6 +119,11 @@ def admin_category_delete(request, pk):
     category = get_object_or_404(Category, pk=pk)
 
     if request.method == "POST":
+        # exists() делает запрос в базу и возвращает True, если у категории есть хотя бы один рецепт
+        if category.recipes.exists():
+            messages.error(request, "Нельзя удалить категорию: в ней есть рецепты")
+            return redirect("admin_panel:category_list")
+
         category.delete()
         return redirect("admin_panel:category_list")
 
