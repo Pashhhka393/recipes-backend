@@ -1,7 +1,8 @@
 from django.contrib.auth import authenticate, login, logout
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
-from .models import Category, Ingredient
+from django.core.paginator import Paginator
+from .models import Category, Ingredient, Purchase
 from .forms import CategoryForm, IngredientForm
 
 
@@ -189,3 +190,37 @@ def admin_ingredient_delete(request, pk):
         return redirect("admin_panel:ingredient_list")
 
     return redirect("admin_panel:ingredient_list")
+
+
+# Вьюха списка заказов
+def admin_order_list(request):
+    if not is_admin(request.user):
+        return redirect("admin_panel:login")
+
+    # selected_related заранее подтягивает связанных пользователя и рецепт одним запросом
+    # сортировка по дате создания, новые заказы сверху. Минус означает обратный порядок
+    orders = Purchase.objects.select_related("user", "recipe").order_by("-created_at")
+
+    paginator = Paginator(orders, 5)  # делит список на страницы по 5 заказов
+    page_number = request.GET.get("page")  # берёт номер страницы из адреса
+    page_obj = paginator.get_page(page_number)  # безопасно возвращает нужную страницу
+
+    return render(request, "admin/order_list.html", {"page_obj": page_obj})
+
+
+# Вьюха удаления заказа
+def admin_order_delete(request, pk):
+    if not is_admin(request.user):
+        return redirect("admin_panel:login")
+
+    order = get_object_or_404(Purchase, pk=pk)
+
+    if request.method == "POST":
+        if order.status not in ("error", "expired"):
+            messages.error(request, "Нельзя удалить заказ с этим статусом")
+            return redirect("admin_panel:order-list")
+
+        order.delete()
+        return redirect("admin_panel:order_list")
+
+    return redirect("admin_panel:order_list")

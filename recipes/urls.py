@@ -27,4 +27,6 @@ urlpatterns = [
         views.admin_ingredient_delete,
         name="ingredient_delete",
     ),
+    path("orders/", views.admin_order_list, name="order_list"),
+    path("orders/<int:pk>/delete/", views.admin_order_delete, name="order_delete"),
 ]
