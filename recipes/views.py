@@ -3,7 +3,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.core.paginator import Paginator
 from .models import Category, Ingredient, Purchase
-from .forms import CategoryForm, IngredientForm
+from .forms import CategoryForm, IngredientForm, RecipeForm
 
 
 # Проверка на то, что пользователь вошел в систему и он админ
@@ -224,3 +224,20 @@ def admin_order_delete(request, pk):
         return redirect("admin_panel:order_list")
 
     return redirect("admin_panel:order_list")
+
+
+# Форма создания рецепта
+def admin_recipe_create(request):
+    if not is_admin(request.user):
+        return redirect("admin_panel:login")
+
+    if request.method == "POST":
+        form = RecipeForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect("admin_panel:recipe_list")
+    else:
+        form = RecipeForm()
+
+    return render(request, "admin/recipe_form.html", {"form": form})

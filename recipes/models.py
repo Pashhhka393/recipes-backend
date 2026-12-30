@@ -127,7 +127,7 @@ class Purchase(models.Model):
             ("error", "ошибка оплаты"),
             ("expired", "истекло время на оплату"),
         ],
-    )
+    )   
 
     expires_at = models.DateTimeField(
         null=True, blank=True
