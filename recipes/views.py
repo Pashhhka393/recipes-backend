@@ -2,7 +2,7 @@ from django.contrib.auth import authenticate, login, logout
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.core.paginator import Paginator
-from .models import Category, Ingredient, Purchase
+from .models import Category, Ingredient, Purchase, Recipe
 from .forms import CategoryForm, IngredientForm, RecipeForm
 
 
@@ -226,7 +226,7 @@ def admin_order_delete(request, pk):
     return redirect("admin_panel:order_list")
 
 
-# Форма создания рецепта
+# Вьюха создания рецепта
 def admin_recipe_create(request):
     if not is_admin(request.user):
         return redirect("admin_panel:login")
@@ -241,3 +241,22 @@ def admin_recipe_create(request):
         form = RecipeForm()
 
     return render(request, "admin/recipe_form.html", {"form": form})
+
+
+# Вьюха редактирования рецепта
+def admin_recipe_edit(request, pk):
+    if not is_admin(request.user):
+        return redirect("admin_panel:login")
+
+    recipe = get_object_or_404(Recipe, pk=pk)
+
+    if request.method == "POST":
+        form = RecipeForm(request.POST, instance=recipe)
+
+        if form.is_valid():
+            form.save()
+            return redirect("admin_panel:recipe_list")
+    else:
+        form = RecipeForm(instance=recipe)
+
+    return render(request, "admin/recipe_form.html", {"form": form, "recipe": recipe})

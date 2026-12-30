@@ -1,9 +1,11 @@
 {%extends "admin/base.html"%}
-{%block title%}Создание рецепта{%endblock%}
+{%block title%}
+{%if recipe%} Редактировать рецепт {%else%}Создать рецепт {%endif%}
+{%endblock%}
 
 {%block content%}
 <h1 class="page-title">
-  Создать рецепт
+  {%if recipe%} Редактировать рецепт {%else%} Создать рецепт {%endif%}
 </h1>
 
 <form method="post" class="form-card" novalidate>
