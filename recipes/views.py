@@ -218,7 +218,7 @@ def admin_order_delete(request, pk):
     if request.method == "POST":
         if order.status not in ("error", "expired"):
             messages.error(request, "Нельзя удалить заказ с этим статусом")
-            return redirect("admin_panel:order-list")
+            return redirect("admin_panel:order_list")
 
         order.delete()
         return redirect("admin_panel:order_list")
